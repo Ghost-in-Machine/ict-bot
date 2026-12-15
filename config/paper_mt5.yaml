@@ -1,0 +1,32 @@
+mode: paper
+instrument: XAUUSD
+data: {timestamp_column: timestamp, timezone: UTC, timestamp_is_bar_open: true, expected_base_minutes: 1, missing_policy: reject_incomplete}
+strategy:
+  tick_size: 0.01
+  swing_left: 2
+  swing_right: 2
+  min_sweep_ticks: 1
+  min_fvg_ticks: 1
+  discount_fraction: 0.50
+  premium_fraction: 0.50
+  require_mss: true
+  require_sweep: true
+  require_fvg: true
+  require_session: true
+  sessions_utc:
+    - {name: London, start: "07:00", end: "11:00"}
+    - {name: New_York, start: "13:00", end: "16:00"}
+risk:
+  initial_equity: 10000
+  risk_per_trade: 0.005
+  max_daily_loss_fraction: 0.02
+  max_drawdown_fraction: 0.10
+  max_open_positions: 1
+  max_trades_per_day: 3
+  stop_buffer_ticks: 5
+  min_stop_ticks: 10
+  take_profit_r: 2.0
+  manual_kill_switch: false
+costs: {fee_per_lot_per_side: 3.5, spread_ticks: 2, slippage_ticks: 1, rejection_probability: 0.001, lot_contract_size: 100}
+backtest: {min_trades_for_interpretation: 30, output_dir: reports}
+mt5: {enabled_for_data_only: false}
